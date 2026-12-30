@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ôn CNTT VNUA">
+    <meta name="theme-color" content="#059669">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="apple-touch-icon.png">
+    <title>Ôn Tập CNTT & Chuyển Đổi Số - VNUA</title>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font chữ Be Vietnam Pro chuẩn tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        /* Thanh cuộn tinh gọn */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        .fade-in { animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 flex flex-col">
+
+    <!-- Thanh điều hướng trên cùng (Header) -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="app.navigate('dashboard')">
+                <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                    IT
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm sm:text-base leading-tight text-slate-900 dark:text-white">CNTT & Chuyển Đổi Số</h1>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Đề cương ôn tập 9 chủ đề (VNUA)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button onclick="app.navigate('search')" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5 text-sm font-medium" title="Tra cứu nhanh">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <span class="hidden md:inline">Tra cứu</span>
+                </button>
+                <button onclick="app.openShareModal()" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5 text-sm font-medium" title="Chia sẻ & Hướng dẫn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                    <span class="hidden md:inline">Chia sẻ</span>
+                </button>
+                <button onclick="app.toggleDarkMode()" id="themeToggleBtn" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Đổi giao diện Sáng/Tối">
+                    <!-- Icon Mặt trời / Mặt trăng được cập nhật bằng JS -->
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main id="mainContent" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 fade-in">
+        <!-- Nội dung động sẽ được render tại đây -->
+    </main>
+
+    <!-- Chân trang (Footer) -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        Dữ liệu biên soạn từ đề cương học phần CNTT & Chuyển đổi số (tailieuVNUA.com) • Tiến độ được lưu tự động trên thiết bị này.
+    </footer>
+
+    <!-- Modal Chia sẻ & Hướng dẫn -->
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Chia sẻ & Hướng dẫn</h3>
+                <button onclick="app.closeShareModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                <p><strong>Mở nhanh như App trên iPhone:</strong> Mở link bằng <strong>Safari</strong> → bấm nút <strong>Chia sẻ (↑)</strong> ở dưới → chọn <strong>Thêm vào MH chính</strong>.</p>
+                <p><strong>Lưu tiến độ tự động:</strong> Mọi câu đã làm, câu sai và câu đánh dấu (Bookmark) đều được lưu ngay trên trình duyệt bằng <code>localStorage</code>.</p>
+                <div class="pt-2">
+                    <button onclick="app.copyShareLink()" class="w-full py-2.5 px-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        Sao chép đường dẫn hiện tại
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hộp thông báo (Toast) thay thế cho alert() -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in"></div>
+
+    <script>
+        // =========================================================================
+        // 1. DỮ LIỆU 9 CHỦ ĐỀ & NGÂN HÀNG CÂU HỎI TRỌNG TÂM TỪ ĐỀ CƯƠNG
+        //    (Đã chuẩn hóa lỗi chính tả/OCR như "Xin 2" -> "Hệ 2", "dộ ẩm", v.v.)
+        // =========================================================================
+        const TOPICS = [
+            { id: 1, name: "Dữ liệu, thông tin và biểu diễn thông tin", range: "Câu 1 - 30" },
+            { id: 2, name: "Phần cứng máy tính", range: "Câu 31 - 46" },
+            { id: 3, name: "Phần mềm máy tính", range: "Câu 47 - 55" },
+            { id: 4, name: "Mạng máy tính và truyền thông", range: "Câu 56 - 80" },
+            { id: 5, name: "An toàn, bảo mật thông tin", range: "Câu 81 - 100" },
+            { id: 6, name: "Các công nghệ số hiện đại", range: "Câu 101 - 124" },
+            { id: 7, name: "Chuyển đổi số trong nông nghiệp", range: "Câu 125 - 160" },
+            { id: 8, name: "Chuyển đổi số ngành Tài nguyên và Môi trường", range: "Câu 161 - 201" },
+            { id: 9, name: "Chuyển đổi số trong quản lý nhà nước, kinh tế và DN", range: "Câu 202 - 239" }
+        ];
+
+        const QUESTIONS = [
+            // --- CHỦ ĐỀ 1: Dữ liệu, thông tin và biểu diễn thông tin ---
+            { id: 1, topicId: 1, q: "Dữ liệu của ... là dữ liệu được số hoá và tổ chức thành các cơ sở dữ liệu và các cơ sở tri thức. Điền vào ...:", options: ["Hệ thống thông tin", "Hệ thống phần mềm", "Tất cả các phương án đều sai", "Hệ thống phần cứng"], ans: 0, exp: "Hệ thống thông tin quản lý dữ liệu đã được số hóa và tổ chức thành CSDL, cơ sở tri thức." },
+            { id: 2, topicId: 1, q: "Khả năng sử dụng kiến thức một cách khôn ngoan nhằm đạt được mục đích. Đó là:", options: ["Dữ liệu", "Kiến thức", "Thông tin", "Trí tuệ"], ans: 3, exp: "Trí tuệ (Wisdom) là khả năng vận dụng kiến thức một cách khôn ngoan để đạt mục tiêu." },
+            { id: 3, topicId: 1, q: "1011 0110 hệ 2 chuyển sang hệ 16 là?", options: ["B7", "6B", "7B", "B6"], ans: 3, exp: "1011 = 11 = B, 0110 = 6. Kết quả là B6." },
+            { id: 4, topicId: 1, q: "Bạn cần làm gì với dữ liệu thời tiết (nhiệt độ, độ ẩm,...) để có được thông tin dự báo thời tiết?", options: ["Xóa dữ liệu.", "Sao chép dữ liệu.", "Lưu trữ dữ liệu.", "Xử lý và phân tích dữ liệu."], ans: 3, exp: "Dữ liệu thô cần được xử lý và phân tích để tạo thành thông tin có ý nghĩa." },
+            { id: 5, topicId: 1, q: "Khi cần biểu diễn số lớn hơn thì máy tính dùng cách biểu diễn của số nào?", options: ["Số nguyên", "Số ảo", "Số tự nhiên", "Số thực"], ans: 3, exp: "Số thực (dấu phẩy động) cho phép biểu diễn phạm vi giá trị rất lớn." },
+            { id: 6, topicId: 1, q: "Số hoá cho phép theo dõi dữ liệu theo thời gian thực nghĩa là?", options: ["Sau 1 tuần mới nhận được thông tin", "Sau 1 ngày mới nhận được thông tin", "Không có độ trễ của thông tin", "Sau 1 tháng mới nhận được thông tin"], ans: 2, exp: "Thời gian thực (real-time) nghĩa là thông tin được cập nhật tức thì, hầu như không có độ trễ." },
+            { id: 7, topicId: 1, q: "Ví dụ nào sau đây là thông tin?", options: ["Hà Nội", "Nhiệt độ hôm nay ở Hà Nội là 30 độ C.", "Hình ảnh một ô tô.", "100"], ans: 1, exp: "Thông tin là dữ liệu đã được xử lý, có ngữ cảnh và mang lại ý nghĩa cụ thể." },
+            { id: 8, topicId: 1, q: "Thông tin đã được cấu trúc hóa, được kiểm tra và có thể sử dụng vào mục đích cụ thể. Đó là:", options: ["Kiến thức", "Dữ liệu", "Trí tuệ", "Thông tin"], ans: 0, exp: "Kiến thức (Knowledge) là thông tin được cấu trúc hóa, kiểm chứng và áp dụng được." },
+            { id: 9, topicId: 1, q: "Cơ sở dữ liệu là gì?", options: ["Một tập hợp dữ liệu được tổ chức theo cấu trúc.", "Một tập hợp các chương trình máy tính.", "Một loại phần mềm máy tính.", "Một ngôn ngữ lập trình."], ans: 0, exp: "CSDL (Database) là tập hợp dữ liệu có tổ chức, có cấu trúc." },
+            { id: 11, topicId: 1, q: "Cơ sở dữ liệu có cấu trúc (Structured Database) được tổ chức như thế nào?", options: ["Lưu trữ dưới dạng hình ảnh hoặc video", "Tổ chức nhưng không chứa quy tắc nào", "Lưu trữ dưới dạng văn bản tự do", "Tổ chức theo cấu trúc cố định, thường là các bảng với hàng và cột."], ans: 3, exp: "CSDL có cấu trúc thường được lưu dạng bảng gồm các hàng và cột." },
+            { id: 12, topicId: 1, q: "Một nhà nghiên cứu muốn tìm hiểu về mức độ hài lòng của sinh viên về chất lượng giảng dạy. Phương pháp thu thập dữ liệu nào phù hợp nhất?", options: ["Không có phương pháp nào phù hợp", "Thu thập dữ liệu trực tiếp bằng cách gửi phiếu khảo sát cho sinh viên", "Thu thập gián tiếp từ báo cáo tài chính", "Sử dụng cả hai phương pháp"], ans: 1, exp: "Gửi phiếu khảo sát trực tiếp giúp đo lường đúng mức độ hài lòng của sinh viên." },
+            { id: 13, topicId: 1, q: "Máy tính xử lý, tính toán, lưu trữ, truyền tin ở dạng hệ số nào?", options: ["Hệ 2", "Hệ 10", "Hệ 8", "Hệ 16"], ans: 0, exp: "Máy tính làm việc với hệ nhị phân (Hệ 2 - gồm 0 và 1)." },
+            { id: 14, topicId: 1, q: "Máy tính sử dụng 8 bit để biểu diễn số nguyên không dấu, số lớn nhất là bao nhiêu?", options: ["255", "254", "256", "257"], ans: 0, exp: "2^8 - 1 = 256 - 1 = 255." },
+            { id: 15, topicId: 1, q: "Số 65 ở hệ 10 biểu diễn 8 bit (hệ 2) là?", options: ["0100 0011", "0100 0000", "0100 0001", "0100 0111"], ans: 2, exp: "65 = 64 + 1 = 2^6 + 2^0 = 0100 0001." },
+            { id: 16, topicId: 1, q: "Hệ mã ASCII mở rộng dùng bao nhiêu bit để mã hóa các ký tự?", options: ["32", "16", "8", "64"], ans: 2, exp: "ASCII mở rộng dùng 8 bit (256 ký tự)." },
+            { id: 22, topicId: 1, q: "Hệ 16 thường được dùng để làm gì?", options: ["Thuận lợi cho máy tính tính toán", "Viết gọn dãy số hệ 2", "Thuận lợi cho con người tính toán", "Viết gọn dãy số hệ 10"], ans: 1, exp: "1 ký số hệ 16 tương ứng chính xác với 4 bit hệ 2, giúp viết gọn dãy nhị phân." },
+            { id: 23, topicId: 1, q: "Số 65 ở hệ 10 chuyển sang hệ 16 có giá trị là:", options: ["14", "44", "41", "11"], ans: 2, exp: "65 / 16 = 4 dư 1 -> 41 (hệ 16)." },
+            { id: 24, topicId: 1, q: "Đâu là ví dụ về thu thập dữ liệu gián tiếp?", options: ["Quan sát hành vi mua sắm trong siêu thị", "Sử dụng dữ liệu từ Tổng cục Thống kê", "Phỏng vấn người dân về mức sống", "Thực hiện thí nghiệm trong phòng lab"], ans: 1, exp: "Sử dụng nguồn dữ liệu đã có sẵn (như từ Tổng cục Thống kê) là thu thập gián tiếp." },
+            { id: 25, topicId: 1, q: "Sự khác biệt cơ bản giữa dữ liệu và thông tin là gì?", options: ["Dữ liệu là kết quả của thông tin.", "Thông tin có ý nghĩa, dữ liệu thì không.", "Thông tin là số, dữ liệu là chữ.", "Dữ liệu lưu trữ được, thông tin thì không."], ans: 1, exp: "Thông tin là dữ liệu đã được xử lý nên mang ý nghĩa cho người dùng." },
+            { id: 26, topicId: 1, q: "Một nhánh ngành kỹ thuật sử dụng máy tính và viễn thông để thu thập, chuyển đổi, lưu trữ, bảo vệ, xử lý và truyền tải thông tin. Đó là gì?", options: ["Quản trị kinh doanh", "Tất cả các phương án đều đúng", "Kỹ thuật điện tử", "Công nghệ thông tin"], ans: 3, exp: "Đây là định nghĩa của Công nghệ thông tin (IT)." },
+            { id: 29, topicId: 1, q: "Số 64 ở hệ 10 chuyển sang hệ 2 (8 bit) có giá trị là:", options: ["0101 1010", "1010 1010", "0100 0000", "1111 0000"], ans: 2, exp: "64 = 2^6 = 0100 0000." },
+
+            // --- CHỦ ĐỀ 2: Phần cứng máy tính ---
+            { id: 31, topicId: 2, q: "Phát biểu nào sau đây là ĐÚNG khi nói về bộ nhớ RAM và ROM?", options: ["RAM không bị xóa khi tắt máy, ROM bị xóa.", "ROM dùng lưu trữ tạm thời cho ứng dụng.", "RAM và ROM gắn cố định không thể thay đổi.", "RAM là bộ nhớ đọc và ghi, trong khi ROM là bộ nhớ chỉ đọc."], ans: 3, exp: "RAM (Random Access Memory) đọc/ghi tạm thời; ROM (Read-Only Memory) chỉ đọc và giữ dữ liệu khi tắt máy." },
+            { id: 32, topicId: 2, q: "Các lệnh máy phải chỉ ra các thông tin nào?", options: ["Nơi đặt kết quả xử lý", "Thao tác cần thực hiện", "Nơi đặt dữ liệu của lệnh", "Tất cả các thông tin trên"], ans: 3, exp: "Một lệnh máy cần mã thao tác (opcode) và địa chỉ toán hạng/kết quả." },
+            { id: 33, topicId: 2, q: "Nguyên tắc hoạt động của CPU là:", options: ["Theo chương trình nằm trong đĩa quang", "Theo chương trình nằm trong bộ nhớ chính", "Theo chương trình nằm trong đĩa cứng (HDD)", "Theo chương trình nằm trong bộ nhớ cache"], ans: 1, exp: "CPU thực thi chương trình đã được nạp vào bộ nhớ chính (RAM)." },
+            { id: 34, topicId: 2, q: "Đâu KHÔNG phải là thiết bị vào (Input)?", options: ["Tay chơi game", "Bàn phím", "Màn hình CRT", "Máy quét ảnh"], ans: 2, exp: "Màn hình CRT là thiết bị ra (Output)." },
+            { id: 35, topicId: 2, q: "Phát biểu nào sau đây KHÔNG ĐÚNG về bộ nhớ Cache?", options: ["CPU truy cập Cache với tốc độ thấp hơn so với bộ nhớ chính.", "Cache thường đặt trên chip của CPU.", "Cache cho phép CPU truy nhập dữ liệu nhanh.", "Cache đệm giữa CPU và bộ nhớ chính."], ans: 0, exp: "Cache có tốc độ NHANH HƠN rất nhiều so với bộ nhớ chính (RAM)." },
+            { id: 36, topicId: 2, q: "Thiết bị nhớ nào sau đây có tốc độ nhanh nhất?", options: ["Bộ nhớ chính (RAM)", "Cache", "Thanh ghi (Register)", "Đĩa cứng"], ans: 2, exp: "Thứ tự tốc độ giảm dần: Thanh ghi > Cache > RAM > Đĩa cứng." },
+            { id: 37, topicId: 2, q: "Đâu KHÔNG phải là đĩa quang?", options: ["DVD", "Đĩa cứng (HDD)", "CD", "BD (Blu-ray)"], ans: 1, exp: "HDD là đĩa từ, không phải đĩa quang." },
+            { id: 38, topicId: 2, q: "Khối chức năng điều khiển hoạt động của máy tính theo chương trình định sẵn là:", options: ["Bộ xử lý số học và logic (ALU)", "Thanh ghi (Register)", "Đồng hồ xung nhịp", "Bộ điều khiển (CU - Control Unit)"], ans: 3, exp: "CU (Control Unit) đảm nhiệm việc giải mã lệnh và điều khiển hoạt động." },
+            { id: 39, topicId: 2, q: "Bộ nhớ được sử dụng để:", options: ["Chỉ lưu trữ chương trình", "Chỉ lưu trữ khi máy tính hoạt động", "Lưu trữ chương trình và dữ liệu", "Chỉ lưu trữ dữ liệu"], ans: 2, exp: "Bộ nhớ máy tính lưu trữ cả chương trình và dữ liệu." },
+            { id: 41, topicId: 2, q: "Tập lệnh BIOS (Basic Input/Output System) được ghi sẵn trong bộ nhớ nào?", options: ["ROM", "RAM", "Cache", "Đĩa cứng"], ans: 0, exp: "BIOS được lưu trong ROM để không bị mất khi tắt nguồn." },
+            { id: 43, topicId: 2, q: "Những chức năng chính của CPU là:", options: ["Nhận lệnh, giải mã lệnh và điều khiển", "Thực hiện các phép tính số học, logic", "Sinh tín hiệu địa chỉ để truy nhập bộ nhớ", "Tất cả các chức năng trên"], ans: 3, exp: "CPU đảm nhận đầy đủ các chức năng điều khiển, tính toán và truy xuất bộ nhớ." },
+            { id: 45, topicId: 2, q: "Đâu KHÔNG phải là chức năng của CPU?", options: ["Lưu trữ chương trình và dữ liệu", "Xử lý các phép tính số học", "Điều khiển hoạt động của máy tính", "Xử lý các phép tính logic"], ans: 0, exp: "Lưu trữ chương trình và dữ liệu là chức năng của bộ nhớ." },
+            { id: 46, topicId: 2, q: "Chức năng của máy tính là:", options: ["Xử lý thông tin", "Nhận thông tin vào", "Lưu trữ thông tin", "Tất cả các chức năng trên"], ans: 3, exp: "Máy tính thực hiện cả nhập, xử lý, lưu trữ và xuất thông tin." },
+
+            // --- CHỦ ĐỀ 3: Phần mềm máy tính ---
+            { id: 47, topicId: 3, q: "Phần mềm thương mại là gì?", options: ["Người dùng mua và có toàn quyền với phần mềm đó.", "Thuộc bản quyền tác giả/hãng, cung cấp dạng mã nhị phân, người dùng phải mua và không có quyền bán lại.", "Cung cấp miễn phí không giới hạn chức năng và thời gian.", "Cung cấp miễn phí nhưng bị giới hạn chức năng/thời gian."], ans: 1, exp: "Phần mềm thương mại có bản quyền, phải mua và người dùng không có quyền phân phối lại." },
+            { id: 48, topicId: 3, q: "Hệ điều hành nào dưới đây là hệ điều hành mã nguồn mở?", options: ["MS-DOS", "Windows", "MAC OS", "LINUX"], ans: 3, exp: "Linux là hệ điều hành mã nguồn mở nổi tiếng." },
+            { id: 49, topicId: 3, q: "Trình điều khiển thiết bị (driver), chương trình tiện ích thuộc nhóm phần mềm nào?", options: ["Phần mềm nhúng", "Phần mềm phát triển ứng dụng", "Phần mềm hệ thống", "Phần mềm ứng dụng"], ans: 2, exp: "Driver và tiện ích hệ thống thuộc nhóm phần mềm hệ thống." },
+            { id: 50, topicId: 3, q: "Hệ điều hành nào dưới đây KHÔNG dùng cho thiết bị di động?", options: ["iOS", "Windows Phone 7", "Android OS", "MAC OS"], ans: 3, exp: "macOS dùng cho máy tính Mac (của Apple), còn thiết bị di động dùng iOS." },
+            { id: 51, topicId: 3, q: "Quy định nào dưới đây đối với phần mềm mã nguồn mở là ĐÚNG?", options: ["Chỉ dùng vào mục đích học tập và nghiên cứu.", "Tác giả gốc giữ bản quyền và mã nguồn được công bố với các điều kiện khác nhau để người dùng tìm hiểu, phát triển.", "Có thể sao chép, sửa chữa thoải mái không cần điều kiện.", "Dùng thương mại nhưng phải giữ nguyên mã nguồn."], ans: 1, exp: "Mã nguồn mở vẫn có bản quyền và giấy phép đi kèm." },
+            { id: 52, topicId: 3, q: "Người dùng có thể tương tác với phần mềm bằng cách nào?", options: ["(1) Dòng lệnh", "(2) Giao diện đồ họa", "Cả hai cách (1) và (2)", "Bất kỳ cách nào"], ans: 2, exp: "Tương tác thông qua CLI (dòng lệnh) hoặc GUI (đồ họa)." },
+            { id: 53, topicId: 3, q: "Phần mềm phát triển ứng dụng là gì?", options: ["Các phần mềm được sử dụng để tạo ra các phần mềm khác", "Các chương trình hỗ trợ công việc cá nhân", "Phần mềm thiết kế theo yêu cầu chung", "Không có phương án nào đúng"], ans: 0, exp: "Bao gồm các công cụ lập trình, IDE, trình biên dịch..." },
+            { id: 55, topicId: 3, q: "Một số nhóm phần mềm (theo chức năng), đó là:", options: ["Phần mềm tiện ích", "Phần mềm ứng dụng", "Tất cả các phương án đều đúng", "Hệ điều hành"], ans: 2, exp: "Cả hệ điều hành, tiện ích và ứng dụng đều là các nhóm phần mềm." },
+
+            // --- CHỦ ĐỀ 4: Mạng máy tính và truyền thông ---
+            { id: 56, topicId: 4, q: "Mô hình OSI có bao nhiêu tầng?", options: ["5", "6", "7", "8"], ans: 2, exp: "Mô hình tham chiếu OSI gồm 7 tầng." },
+            { id: 57, topicId: 4, q: "Loại cáp nào dưới đây có khả năng truyền tín hiệu xa nhất?", options: ["Cáp không dây", "Cáp đồng trục", "Cáp quang", "Cáp xoắn đôi"], ans: 2, exp: "Cáp quang sử dụng ánh sáng nên suy hao thấp, truyền xa nhất và tốc độ cao." },
+            { id: 58, topicId: 4, q: "Router (bộ định tuyến) có chức năng gì trong mạng?", options: ["Chỉ tái tạo tín hiệu", "Chỉ chuyển tiếp dữ liệu trong một mạng LAN", "Chuyển tiếp dữ liệu từ một mạng LAN tới mạng khác", "Chỉ xử lý tín hiệu không dây"], ans: 2, exp: "Router dùng để định tuyến và kết nối các mạng khác nhau lại với nhau." },
+            { id: 59, topicId: 4, q: "Ba khía cạnh cơ bản của mạng máy tính là gì?", options: ["Thiết bị mạng, kiến trúc mạng, phần mềm mạng", "Các thành phần mạng, kiến trúc của mạng, và các giao thức", "Thành phần mạng, bảo mật mạng, giao thức", "Thiết bị mạng, giao thức, bảo mật mạng"], ans: 1, exp: "Gồm thành phần mạng, kiến trúc mạng và các giao thức truyền thông." },
+            { id: 60, topicId: 4, q: "Cấu trúc mạng nào cho phép một máy tính hành động như máy chủ và cung cấp dịch vụ cho các thiết bị khác?", options: ["Mạng di động", "Mạng diện rộng", "Mạng ngang hàng (Peer-to-peer)", "Mạng khách - phục vụ (Client-Server)"], ans: 3, exp: "Mô hình Client-Server có máy chủ (Server) cung cấp dịch vụ cho máy khách (Client)." },
+            { id: 61, topicId: 4, q: "Trong giao tiếp trường gần (NFC), các thiết bị giao tiếp trong khoảng cách bao nhiêu?", options: ["4 cm", "4 m", "Chạm trực tiếp", "10 m"], ans: 0, exp: "NFC hoạt động ở khoảng cách rất ngắn, khoảng 4 cm trở lại." },
+            { id: 62, topicId: 4, q: "Switch khác với Hub ở điểm nào sau đây?", options: ["Switch đọc địa chỉ MAC và chỉ gửi dữ liệu tới thiết bị đích", "Switch không thể giảm xung đột dữ liệu", "Switch gửi dữ liệu tới tất cả thiết bị", "Switch hoạt động ở tầng vật lý"], ans: 0, exp: "Switch thông minh hơn Hub vì nó học địa chỉ MAC và gửi đúng đích." },
+            { id: 63, topicId: 4, q: "Mục đích của tiêu đề (Header) trong gói dữ liệu là gì?", options: ["Chứa dữ liệu thực tế", "Kiểm tra dữ liệu lỗi", "Xác định địa chỉ và điều khiển thông tin để định tuyến gói dữ liệu", "Đánh dấu kết thúc gói dữ liệu"], ans: 2, exp: "Header chứa địa chỉ nguồn, đích và thông tin điều khiển." },
+            { id: 65, topicId: 4, q: "Ưu điểm chính của Wifi là gì?", options: ["Không bị nhiễu từ sóng vô tuyến khác", "Không yêu cầu truyền sóng theo đường thẳng", "Tốc độ luôn cao khi tăng số thiết bị", "Phạm vi phủ sóng lên đến 100m"], ans: 1, exp: "Wifi sử dụng sóng vô tuyến không cần truyền theo đường thẳng nhìn thấy nhau." },
+            { id: 68, topicId: 4, q: "Hệ thống định vị toàn cầu GPS là hệ thống gì?", options: ["Thuộc sở hữu của Việt Nam", "Thuộc sở hữu của chính phủ Hoa Kỳ", "Không thuộc sở hữu của quốc gia nào", "Thuộc sở hữu của Liên bang Nga"], ans: 1, exp: "GPS do chính phủ Hoa Kỳ xây dựng và vận hành." },
+            { id: 69, topicId: 4, q: "Quá trình truyền dữ liệu từ trạm mặt đất lên vệ tinh gọi là gì?", options: ["Xác định vị trí", "Đường truyền xuống (downlink)", "Đạc tam giác", "Đường truyền lên (uplink)"], ans: 3, exp: "Từ mặt đất lên vệ tinh là uplink, từ vệ tinh xuống mặt đất là downlink." },
+            { id: 70, topicId: 4, q: "Một mạng có băng thông 100Mbps. Nếu tốc độ truyền file là 75Mbps thì:", options: ["Vượt quá băng thông", "Chỉ truyền được lượng nhỏ dữ liệu", "Dưới mức băng thông, mạng có thể hỗ trợ tốt", "Cần nâng cấp băng thông ngay"], ans: 2, exp: "75Mbps < 100Mbps nên mạng đáp ứng tốt tốc độ này." },
+            { id: 71, topicId: 4, q: "Mô hình OSI và TCP/IP có điểm gì chung?", options: ["Có cùng số lượng tầng", "Cả hai đều chỉ có 3 tầng", "Cả hai đều vạch ra các quy tắc và chuẩn để trao đổi thông tin qua mạng", "Đều dùng giao thức ARP"], ans: 2, exp: "Cả hai đều là mô hình phân tầng chuẩn hóa truyền thông mạng." },
+            { id: 73, topicId: 4, q: "Vệ tinh truyền thông thường được sử dụng cho các dịch vụ nào?", options: ["Chỉ thông tin liên lạc", "Internet, thông tin liên lạc và truyền hình", "Chỉ Internet", "Chỉ truyền hình"], ans: 1, exp: "Vệ tinh viễn thông phục vụ đa dịch vụ: Internet, liên lạc, truyền hình." },
+            { id: 75, topicId: 4, q: "Cấu trúc mạng cho phép thiết bị kết nối trực tiếp và chia sẻ tài nguyên không cần máy chủ trung gian là:", options: ["Mạng ngang hàng (Peer-to-peer)", "Mạng diện rộng (WAN)", "Mạng cục bộ (LAN)", "Mạng khách - phục vụ"], ans: 0, exp: "Peer-to-peer (P2P) cho phép các máy tính trao đổi trực tiếp." },
+            { id: 76, topicId: 4, q: "Nhược điểm của Wifi là gì?", options: ["Kém an toàn hơn kết nối có dây", "Không hoạt động khi có vật cản", "Phạm vi rất nhỏ", "Tốc độ giảm khi ít thiết bị"], ans: 0, exp: "Sóng không dây dễ bị nghe lén hơn so với kết nối cáp vật lý." },
+            { id: 78, topicId: 4, q: "Mạng diện rộng (WAN) có đặc điểm là:", options: ["Kết nối trong phạm vi tòa nhà", "Chỉ trong một công ty", "Chỉ sử dụng nội bộ", "Kết nối các thiết bị trên toàn cầu hoặc khu vực rộng lớn"], ans: 3, exp: "WAN (Wide Area Network) phủ sóng diện rộng như quốc gia hoặc toàn cầu." },
+
+            // --- CHỦ ĐỀ 5: An toàn, bảo mật thông tin ---
+            { id: 81, topicId: 5, q: "Khi một tổ chức thu thập dữ liệu cá nhân của bạn, họ có trách nhiệm gì?", options: ["Phải thông báo cho bạn về việc thu thập", "Tất cả các đáp án trên", "Chỉ sử dụng cho mục đích đã thông báo và có sự đồng ý", "Phải bảo mật dữ liệu và ngăn truy cập trái phép"], ans: 1, exp: "Tổ chức phải minh bạch, xin phép và bảo mật dữ liệu cá nhân của người dùng." },
+            { id: 82, topicId: 5, q: "Làm thế nào để phân biệt email phishing tinh vi với email hợp pháp?", options: ["Tất cả các đáp án trên", "Di chuột qua liên kết để xem địa chỉ thực", "Cẩn trọng với yêu cầu khẩn cấp/bất thường", "Kiểm tra kỹ địa chỉ email người gửi"], ans: 0, exp: "Cần kết hợp kiểm tra người gửi, link thực tế và cảnh giác với nội dung khẩn cấp." },
+            { id: 83, topicId: 5, q: "Loại malware nào có khả năng tự sao chép và lây lan qua mạng mà không cần sự can thiệp của người dùng?", options: ["Virus", "Trojan", "Ransomware", "Worm (Sâu máy tính)"], ans: 3, exp: "Worm có thể tự nhân bản và lây lan qua lỗ hổng mạng tự động." },
+            { id: 85, topicId: 5, q: "Bạn nên làm gì khi phát hiện tài khoản mạng xã hội của mình bị xâm nhập?", options: ["Đổ lỗi cho người khác", "Xóa tài khoản", "Thay đổi mật khẩu ngay lập tức, báo cáo cho nhà cung cấp và thông báo cho bạn bè", "Tiếp tục sử dụng bình thường"], ans: 2, exp: "Đổi mật khẩu ngay và cảnh báo bạn bè để tránh kẻ gian lừa đảo." },
+            { id: 86, topicId: 5, q: "Bạn nên đặt mật khẩu như thế nào để đảm bảo an toàn?", options: ["Dùng cùng 1 mật khẩu cho mọi tài khoản", "Dùng chữ hoa, chữ thường, số, ký tự đặc biệt và đủ dài", "Dùng ngày sinh, số điện thoại", "Dùng mật khẩu ngắn cho dễ nhớ"], ans: 1, exp: "Mật khẩu mạnh cần kết hợp nhiều loại ký tự và có độ dài phù hợp." },
+            { id: 88, topicId: 5, q: "Một trang web sử dụng HTTPS. Điều này có nghĩa là gì?", options: ["Được bảo vệ bởi tường lửa", "Sử dụng toàn bộ CSDL", "Quét virus thường xuyên", "Dữ liệu truyền giữa người dùng và máy chủ web được mã hóa"], ans: 3, exp: "HTTPS mã hóa dữ liệu truyền tải qua giao thức SSL/TLS." },
+            { id: 90, topicId: 5, q: "Vishing là gì?", options: ["Lừa đảo qua email", "Lừa đảo qua cuộc gọi điện thoại (Voice Phishing)", "Tấn công mạng không dây", "Mã độc phần mềm"], ans: 1, exp: "Vishing = Voice + Phishing (lừa đảo qua giọng nói/điện thoại)." },
+            { id: 91, topicId: 5, q: "Malware là gì?", options: ["Phần mềm bảo mật máy tính", "Loại phần mềm độc hại được thiết kế để gây hại cho hệ thống máy tính hoặc mạng", "Phần mềm tăng tốc máy tính", "Hệ điều hành máy tính"], ans: 1, exp: "Malware là viết tắt của Malicious Software (phần mềm độc hại)." },
+            { id: 93, topicId: 5, q: "Tại sao nên cẩn thận khi sử dụng Wi-Fi công cộng?", options: ["Vì thường không ổn định", "Vì thường tốn tiền", "Vì thường chậm", "Vì dữ liệu truyền qua Wi-Fi công cộng có thể bị đánh cắp"], ans: 3, exp: "Mạng công cộng thường không mã hóa an toàn, dễ bị tấn công nghe lén." },
+            { id: 94, topicId: 5, q: "Hành động nào sau đây có thể dẫn đến nhiễm phần mềm độc hại?", options: ["Tất cả các đáp án trên", "Mở tệp từ email người lạ", "Tải phần mềm từ trang không đáng tin cậy", "Cắm USB lạ vào máy tính"], ans: 0, exp: "Tất cả đều là nguồn lây nhiễm malware phổ biến." },
+            { id: 96, topicId: 5, q: "Bạn nên làm gì khi nhận được một email đáng ngờ?", options: ["Xóa email ngay và không nhấp vào bất kỳ liên kết nào", "Chuyển tiếp cho bạn bè", "Nhấp vào liên kết trong email", "Trả lời yêu cầu giải thích"], ans: 0, exp: "Tuyệt đối không bấm vào link hoặc tải file đính kèm đáng ngờ." },
+            { id: 97, topicId: 5, q: "Làm thế nào xác minh cuộc gọi từ ngân hàng mà bạn nghi ngờ là vishing?", options: ["Hỏi thông tin rồi gọi lại vào số điện thoại chính thức của ngân hàng", "Ngừng gọi và không làm gì", "Không hỏi lại câu nào", "Cung cấp ngay thông tin được yêu cầu"], ans: 0, exp: "Luôn chủ động gọi lại qua số hotline chính thức được niêm yết." },
+            { id: 99, topicId: 5, q: "Điều nào sau đây giúp bảo vệ thông tin cá nhân khi dùng Wi-Fi công cộng?", options: ["Tránh truy cập web nhạy cảm như ngân hàng", "Sử dụng VPN (Mạng riêng ảo)", "Tất cả các đáp án trên", "Tắt Wi-Fi khi không dùng"], ans: 2, exp: "Sử dụng VPN và hạn chế giao dịch nhạy cảm là các biện pháp bảo vệ tốt nhất." },
+
+            // --- CHỦ ĐỀ 6: Các công nghệ số hiện đại ---
+            { id: 101, topicId: 6, q: "Khi công ty cần tăng cường hiệu suất mạng, họ có thể làm gì với điện toán đám mây?", options: ["Cải thiện phần mềm cũ", "Thuê thêm tài nguyên từ nhà cung cấp dịch vụ đám mây để mở rộng khả năng xử lý", "Mua phần cứng mới", "Tăng số lượng máy chủ nội bộ"], ans: 1, exp: "Cloud cho phép mở rộng tài nguyên linh hoạt theo nhu cầu." },
+            { id: 103, topicId: 6, q: "Đặc điểm nào đúng về 'bộ não' của Robot?", options: ["Tất cả đều đúng", "Có khả năng học hỏi khi có thuật toán học máy", "Hệ thống phần cứng và phần mềm gồm bộ xử lý, cảm biến, bộ nhớ, điều khiển...", "Hệ thống có thể lập trình được"], ans: 0, exp: "Cả 3 phát biểu đều mô tả đúng bộ não điều khiển của robot." },
+            { id: 104, topicId: 6, q: "Điểm giống nhau giữa thực tại tăng cường (AR) và thực tế ảo (VR) là gì?", options: ["Ứng dụng của AI", "Hỗ trợ bởi GPS", "Có nội dung 3D", "Tất cả đều đúng"], ans: 2, exp: "Cả AR và VR đều xây dựng và hiển thị nội dung không gian 3D." },
+            { id: 105, topicId: 6, q: "Công nghệ Chuỗi khối (Blockchain) trong doanh nghiệp được dùng để làm gì?", options: ["Tăng chi phí đầu tư", "Tăng cường bảo mật và minh bạch giao dịch", "Thay thế mọi hệ thống hiện có", "Giảm hiệu quả quản lý"], ans: 1, exp: "Blockchain đảm bảo dữ liệu phân tán, bất biến và minh bạch." },
+            { id: 106, topicId: 6, q: "Công nghệ nào thường được sử dụng để phân tích dữ liệu khách hàng?", options: ["Trí tuệ nhân tạo (AI)", "Điện toán đám mây", "Blockchain", "Tất cả các công nghệ trên"], ans: 0, exp: "AI và Machine Learning giúp phân tích hành vi và dữ liệu khách hàng hiệu quả." },
+            { id: 108, topicId: 6, q: "Ưu điểm của thực tế ảo (VR) là gì?", options: ["Mở rộng kết nối thế giới thực", "Tất cả đều đúng", "Chi phí luôn rất rẻ", "Mô phỏng các tình huống quan trọng cho bệnh viện, quân đội để đào tạo"], ans: 3, exp: "VR tạo môi trường mô phỏng an toàn cho việc huấn luyện và đào tạo." },
+            { id: 109, topicId: 6, q: "Độ phân giải của ảnh 4K là bao nhiêu?", options: ["640x480", "4096x2160", "1280x720", "1920x1080"], ans: 1, exp: "Chuẩn 4K DCI có độ phân giải 4096x2160 pixel." },
+            { id: 110, topicId: 6, q: "Ưu điểm nào dưới đây của điện toán đám mây là đúng?", options: ["Không tự động sao lưu", "Người dùng có thể truy cập dữ liệu từ bất kỳ đâu miễn là có kết nối Internet", "Phần mềm phải tự cài đặt và duy trì", "Phải tự duy trì phần cứng lưu trữ"], ans: 1, exp: "Khả năng truy cập mọi lúc, mọi nơi qua Internet là ưu điểm cốt lõi của Cloud." },
+            { id: 113, topicId: 6, q: "Độ phân giải của ảnh VGA là bao nhiêu?", options: ["640x480", "1280x720", "1920x1080", "4096x2160"], ans: 0, exp: "VGA có độ phân giải 640x480." },
+            { id: 114, topicId: 6, q: "Độ phân giải của ảnh HD là bao nhiêu?", options: ["640x480", "4096x2160", "1280x720", "1920x1080"], ans: 2, exp: "Chuẩn HD (720p) có độ phân giải 1280x720." },
+            { id: 115, topicId: 6, q: "Nhóm phần mềm nào sau đây là phần mềm GIS?", options: ["ArcGIS, MapInfo Professional, QGIS", "QGIS, Photoshop, AutoCAD", "Tất cả đều đúng", "Photoshop, AutoCAD, MapGuide"], ans: 0, exp: "ArcGIS, MapInfo và QGIS là các phần mềm hệ thống thông tin địa lý chuyên dụng." },
+            { id: 117, topicId: 6, q: "Một phần cốt lõi của Trí tuệ nhân tạo (AI) đó là?", options: ["Tất cả đều đúng", "Vệ tinh", "Học máy (Machine Learning)", "Kính 3D"], ans: 2, exp: "Học máy (Machine Learning) là nhánh cốt lõi của AI." },
+            { id: 119, topicId: 6, q: "Đặc điểm nào sau đây KHÔNG phải là đặc điểm của Dữ liệu lớn (Big Data)?", options: ["Đa dạng (Variety)", "Tốc độ (Velocity)", "Khối lượng (Volume)", "Kích thước nhỏ (Small Size)"], ans: 3, exp: "Big Data đặc trưng bởi các chữ V: Volume (lớn), Velocity (nhanh), Variety (đa dạng)." },
+            { id: 121, topicId: 6, q: "Chuỗi khối (Blockchain) là gì?", options: ["Danh sách bản ghi tập trung", "Tất cả đều sai", "Danh sách tập trung gọi là khối", "Danh sách các bản ghi phân tán, liên kết bằng mật mã; khối đã thêm không thể thay đổi"], ans: 3, exp: "Tính phân tán và bất biến là đặc trưng của Blockchain." },
+            { id: 124, topicId: 6, q: "Cách nào để một máy in 3D tạo ra sản phẩm?", options: ["Xếp lớp các vật liệu rất mỏng (như nhựa) và kết dính chúng lại", "Cắt gọt dần khối vật liệu ban đầu", "Tất cả đều sai", "Kết hợp cắt gọt và xếp lớp"], ans: 0, exp: "In 3D là công nghệ sản xuất bồi đắp (xếp từng lớp vật liệu)." },
+
+            // --- CHỦ ĐỀ 7: Chuyển đổi số trong nông nghiệp ---
+            { id: 125, topicId: 7, q: "Tự động theo dõi sâu bệnh, dịch hại, chỉ số môi trường để cảnh báo hoặc tự động xử lý là ứng dụng trong lĩnh vực nào?", options: ["Kinh tế", "Nông nghiệp", "Y tế", "Công nghiệp"], ans: 1, exp: "Đây là ứng dụng cốt lõi của nông nghiệp thông minh." },
+            { id: 126, topicId: 7, q: "Công nghệ nào hỗ trợ làm sạch chuồng trại, dọn phân và rác thải chăn nuôi tự động?", options: ["Robot và tự động hoá", "Cảm biến và hình ảnh", "Trí tuệ nhân tạo (AI)", "Internet vạn vật (IoT)"], ans: 0, exp: "Robot thực hiện các thao tác cơ học nặng nhọc như dọn dẹp chuồng trại." },
+            { id: 127, topicId: 7, q: "Đáp án nào KHÔNG đúng về lợi ích của san phẳng đất?", options: ["Giúp ngăn ngừa xói mòn đất", "Giúp thoát nước dễ dàng", "Giúp dự báo dịch hại", "Giúp phân phối đồng đều nước, dinh dưỡng"], ans: 2, exp: "San phẳng đất không dùng để dự báo dịch hại." },
+            { id: 128, topicId: 7, q: "Nông nghiệp chính xác là gì?", options: ["Làm phẳng bề mặt đất", "Áp dụng chính xác các yếu tố đầu vào liên quan đến đất đai, thời tiết và nhu cầu cây trồng", "Dự đoán năng suất tương lai", "Hệ thống tự động phun thuốc"], ans: 1, exp: "Nông nghiệp chính xác tối ưu hóa lượng nước, phân bón, thuốc đúng nơi, đúng lúc." },
+            { id: 130, topicId: 7, q: "Truy xuất nguồn gốc nông sản là gì?", options: ["Theo dõi trong chế biến", "Theo dõi trong sản xuất", "Theo dõi trong phân phối", "Khả năng theo dõi, nhận diện sản phẩm qua từng công đoạn sản xuất, chế biến, phân phối"], ans: 3, exp: "Bao gồm toàn bộ chuỗi giá trị từ trang trại đến bàn ăn." },
+            { id: 132, topicId: 7, q: "Để ứng dụng IoT trung hòa pH nguồn nước tưới cần có thiết bị nào?", options: ["Cảm biến pH, hệ thống bơm", "Bộ điều khiển, phần mềm mPlatform", "Van điện từ để hút dịch điều chỉnh pH", "Cả 3 phương án trên"], ans: 3, exp: "Hệ thống cần đủ cảm biến, bộ điều khiển và van bơm điều chỉnh." },
+            { id: 134, topicId: 7, q: "Công nghệ nào hỗ trợ theo dõi tiểu khí hậu chuồng nuôi (nhiệt độ, độ ẩm)?", options: ["Chuỗi khối (Blockchain)", "Cảm biến (Sensors)", "Robot và tự động hoá", "Điện toán đám mây"], ans: 1, exp: "Các cảm biến đo trực tiếp thông số môi trường chuồng nuôi." },
+            { id: 135, topicId: 7, q: "Cái nào KHÔNG phải là vai trò của Blockchain trong logistics nông nghiệp?", options: ["Truy xuất nguồn gốc nông sản", "Đo nhiệt độ, độ ẩm, ánh sáng nhà kính", "Thúc đẩy thương mại điện tử", "Giám sát chuỗi cung ứng"], ans: 1, exp: "Đo nhiệt độ, độ ẩm, ánh sáng là vai trò của cảm biến IoT." },
+            { id: 139, topicId: 7, q: "Công nghệ Blockchain được sử dụng trong chăn nuôi để:", options: ["Quản lý tiêm phòng tự động", "Đảm bảo tính minh bạch của dữ liệu chuỗi cung ứng", "Ghi nhận xuất khẩu", "Giám sát từ xa"], ans: 1, exp: "Blockchain giúp thông tin nguồn gốc chăn nuôi minh bạch, không bị sửa đổi." },
+            { id: 141, topicId: 7, q: "Chuyển đổi số Logistics cho nông nghiệp là gì?", options: ["Ứng dụng công nghệ hiện đại tối ưu quá trình cung ứng và phân phối nông sản", "Đạt mức độ ưu tiên chuyển đổi", "Tối ưu quá trình sản xuất", "Cả ba phương án trên"], ans: 0, exp: "Logistics tập trung vào khâu lưu thông, vận chuyển và phân phối." },
+            { id: 146, topicId: 7, q: "Công nghệ nào hỗ trợ phát hiện bệnh sớm cho đàn vật nuôi qua dữ liệu lớn/hình ảnh?", options: ["Điện toán đám mây", "Trí tuệ nhân tạo (AI) và học máy", "Chỉ mình cảm biến", "Blockchain"], ans: 1, exp: "AI phân tích hành vi và hình ảnh giúp phát hiện dấu hiệu bệnh sớm." },
+            { id: 148, topicId: 7, q: "Hệ thống tưới tiêu thông minh sử dụng các cảm biến IoT nào?", options: ["Cảm biến đất (Soil sensor)", "Cảm biến cây trồng (Plant sensor)", "Cảm biến thời tiết (Weather sensor)", "Cả ba phương án trên"], ans: 3, exp: "Kết hợp cả dữ liệu đất, cây và thời tiết để tưới chính xác." },
+            { id: 155, topicId: 7, q: "Công nghệ nào hỗ trợ trang trại lên kế hoạch sản xuất hiệu quả, giảm lãng phí và tối đa hóa lợi nhuận?", options: ["Blockchain", "Phân tích dữ liệu lớn (Big Data)", "Robot", "Điện toán đám mây"], ans: 1, exp: "Big Data giúp phân tích xu hướng, năng suất để lập kế hoạch tối ưu." },
+            { id: 160, topicId: 7, q: "Đâu KHÔNG phải là thành phần của hệ thống tưới tiêu thông minh?", options: ["Thiết bị bảo vệ thực vật", "Hệ thống phát hiện lỗi", "Truyền thông không dây", "Cảm biến thu thập dữ liệu"], ans: 0, exp: "Thiết bị bảo vệ thực vật thuộc mảng phun thuốc, không phải tưới tiêu." },
+
+            // --- CHỦ ĐỀ 8: Chuyển đổi số ngành Tài nguyên và Môi trường ---
+            { id: 161, topicId: 8, q: "CSDL số ngành TNMT có vai trò quan trọng với quy hoạch không gian ngành nào?", options: ["Y tế", "Giao thông và chuỗi cung ứng", "Nông nghiệp", "Cả 3 phương án trên"], ans: 3, exp: "Dữ liệu không gian của TNMT là nền tảng cho hầu hết các ngành." },
+            { id: 163, topicId: 8, q: "CSDL số ngành TNMT có đặc trưng cơ bản nào khác với các CSDL thông thường?", options: ["Dữ liệu mang tính không gian", "Dữ liệu cả định lượng và định tính", "Dữ liệu định lượng", "Dữ liệu định tính"], ans: 0, exp: "Đặc trưng nổi bật của ngành TNMT là dữ liệu gắn liền với tọa độ, không gian địa lý." },
+            { id: 164, topicId: 8, q: "Đơn vị chuyên môn nào trong Bộ TNMT có vai trò trong chuyển đổi số?", options: ["Cục Đo đạc, Bản đồ và Thông tin địa lý VN", "Cục Viễn thám Quốc gia", "Cục Chuyển đổi số và Thông tin dữ liệu TNMT", "Cả 3 đơn vị trên"], ans: 3, exp: "Cả 3 cục đều tham gia trực tiếp vào xây dựng dữ liệu số TNMT." },
+            { id: 167, topicId: 8, q: "Loại máy nào sau đây KHÔNG đóng góp vào sự chuyển đổi số ngành TNMT?", options: ["Máy quét (Scanner)", "Máy tính", "Máy GPS", "Máy xúc"], ans: 3, exp: "Máy xúc là máy thi công cơ giới." },
+            { id: 169, topicId: 8, q: "Chuyển đổi số ngành TNMT được hiểu là:", options: ["Khai thác hiệu quả nguồn tài nguyên số", "Quản lý và khai thác hiệu quả nguồn tài nguyên số về TN&MT", "Kinh doanh tài nguyên số", "Quản lý tài nguyên số"], ans: 1, exp: "Bao gồm cả quản lý và khai thác hiệu quả dữ liệu số." },
+            { id: 171, topicId: 8, q: "Mục tiêu đến 2030, Việt Nam thuộc nhóm bao nhiêu nước dẫn đầu về Chính phủ điện tử (EGDI)?", options: ["60", "70", "80", "50"], ans: 3, exp: "Việt Nam đặt mục tiêu vào top 50 quốc gia dẫn đầu về EGDI." },
+            { id: 172, topicId: 8, q: "Mục tiêu đến 2025 về bảo đảm an toàn số cho máy chủ thông tin và dữ liệu TNMT là:", options: ["75% máy chủ phòng chống mã độc", "80%", "60%", "100% máy chủ được phòng chống mã độc"], ans: 3, exp: "Mục tiêu an toàn thông tin hướng tới 100% máy chủ được bảo vệ." },
+            { id: 176, topicId: 8, q: "Hiện tại, cơ sở dữ liệu chuyên ngành nào của TNMT được chú trọng nhất?", options: ["CSDL địa chỉ", "CSDL Đất đai", "CSDL khí", "CSDL thám hiểm"], ans: 1, exp: "CSDL Đất đai là cơ sở dữ liệu trọng tâm hàng đầu." },
+            { id: 181, topicId: 8, q: "Công nghệ nào sau đây KHÔNG phải là ứng dụng Chuyển đổi số trực tiếp trong TNMT?", options: ["Viễn thám", "Công nghệ sấy khô truyền thống", "Công nghệ GIS", "Công nghệ GPS"], ans: 1, exp: "Sấy khô truyền thống không phải là công nghệ số." },
+            { id: 183, topicId: 8, q: "Chuyển đổi số dựa trên mấy trụ cột chính?", options: ["3 trụ cột (Chính phủ số, Kinh tế số, Xã hội số)", "2 trụ cột", "4 trụ cột", "5 trụ cột"], ans: 0, exp: "Chuyển đổi số quốc gia dựa trên 3 trụ cột chính." },
+            { id: 184, topicId: 8, q: "Đối tượng trọng tâm của Chuyển đổi số ngành TNMT là ai?", options: ["Chính phủ", "Người dân", "Doanh nghiệp", "Cả 3 phương án trên"], ans: 3, exp: "Phục vụ cả Chính phủ, người dân và doanh nghiệp." },
+            { id: 187, topicId: 8, q: "Cái nào sau đây KHÔNG phải là Metadata (siêu dữ liệu) của dữ liệu TNMT?", options: ["Ngày thành lập bản đồ", "Hệ tọa độ của bản đồ", "Đơn vị xây dựng bản đồ", "Hình dạng của đối tượng"], ans: 3, exp: "Hình dạng đối tượng là dữ liệu hình học, không phải siêu dữ liệu mô tả." },
+            { id: 189, topicId: 8, q: "Đâu là động lực Chuyển đổi số của ngành TNMT?", options: ["Thể chế", "Thể chế và Công nghệ", "Công nghệ", "An toàn, an ninh mạng"], ans: 1, exp: "Thể chế và Công nghệ được xác định là động lực chính." },
+            { id: 192, topicId: 8, q: "Dữ liệu Viễn thám không có ý nghĩa trực tiếp với công tác chuyển đổi số ngành nào sau đây?", options: ["Quản lý đất đai", "Tài nguyên sinh vật", "Khí tượng - Thủy văn", "Công nghệ sau thu hoạch"], ans: 3, exp: "Viễn thám phục vụ quan sát bề mặt trái đất, khí quyển, tài nguyên." },
+            { id: 195, topicId: 8, q: "Tầm nhìn của Chương trình chuyển đổi số TN&MT đến 2025, định hướng 2030 là:", options: ["Chỉ phòng chống thiên tai", "Phó thác tự nhiên", "Chỉ ứng phó biến đổi khí hậu", "Chủ động ứng phó biến đổi khí hậu, nước biển dâng; phòng chống và giảm nhẹ thiên tai"], ans: 3, exp: "Bao gồm cả ứng phó BĐKH, nước biển dâng và phòng chống thiên tai." },
+
+            // --- CHỦ ĐỀ 9: Chuyển đổi số trong quản lý nhà nước, kinh tế và DN ---
+            { id: 202, topicId: 9, q: "Các dịch vụ chính phủ G2C (Government to Citizen) cung cấp những gì?", options: ["Hỗ trợ nhân viên nhà nước", "Giao dịch giữa chính phủ với chính phủ", "Cấp giấy khai sinh, giấy phép lái xe", "Quản lý doanh nghiệp"], ans: 2, exp: "G2C là dịch vụ công cung cấp trực tiếp từ Chính phủ tới người dân." },
+            { id: 203, topicId: 9, q: "Việc cá nhân hóa trải nghiệm khách hàng nhờ vào?", options: ["Giảm sự hiện diện số", "Chuyển sang mô hình truyền thống", "AI và phân tích dữ liệu khách hàng", "Tăng dùng giấy tờ"], ans: 2, exp: "AI và phân tích dữ liệu giúp hiểu sở thích và hành vi từng khách hàng." },
+            { id: 204, topicId: 9, q: "Việt Nam bắt đầu đẩy mạnh chính sách chuyển đổi số quốc gia vào năm nào?", options: ["2020", "2025", "2018", "2015"], ans: 0, exp: "Năm 2020 Thủ tướng phê duyệt Chương trình Chuyển đổi số quốc gia." },
+            { id: 206, topicId: 9, q: "Một trong những thách thức lớn nhất của chuyển đổi số trong quản lý nhà nước là gì?", options: ["Nhân lực vượt yêu cầu", "Dữ liệu không cần đồng bộ", "Hạ tầng công nghệ chưa hoàn thiện", "Chi phí thấp"], ans: 2, exp: "Hạ tầng công nghệ và tính liên thông dữ liệu là thách thức lớn." },
+            { id: 209, topicId: 9, q: "Việc sử dụng Trí tuệ nhân tạo (AI) trong quản lý nhà nước giúp gì?", options: ["Cải thiện hiệu quả ra quyết định", "Giảm chất lượng quyết định", "Không có lợi ích", "Hạn chế khả năng dự báo"], ans: 0, exp: "AI hỗ trợ tổng hợp và phân tích dữ liệu lớn giúp ra quyết định chính xác hơn." },
+            { id: 211, topicId: 9, q: "Công nghệ Chuỗi khối (Blockchain) trong quản lý nhà nước giúp gì?", options: ["Loại bỏ quy trình tự động", "Tăng cường tính minh bạch và bảo mật", "Tăng chi phí quản lý", "Chỉ dùng trong doanh nghiệp"], ans: 1, exp: "Blockchain đảm bảo hồ sơ công khai, minh bạch và chống giả mạo." },
+            { id: 213, topicId: 9, q: "Doanh nghiệp nên ưu tiên điều gì trong chuyển đổi số?", options: ["Chỉ tập trung quy trình cũ", "Tăng hoạt động thủ công", "Đầu tư vào công nghệ và phân tích dữ liệu", "Hạn chế dùng AI"], ans: 2, exp: "Đầu tư công nghệ số và khai thác dữ liệu là nền tảng của chuyển đổi số." },
+            { id: 222, topicId: 9, q: "Các giao dịch G2B (Government to Business) chủ yếu là gì?", options: ["Hỗ trợ nội bộ chính phủ", "Đào tạo công chức", "Phổ biến thông tin kinh doanh và cấp giấy phép", "Kết nối chính phủ các nước"], ans: 2, exp: "G2B là tương tác, dịch vụ công giữa Chính phủ và doanh nghiệp." },
+            { id: 224, topicId: 9, q: "Cơ sở dữ liệu quốc gia hỗ trợ gì cho hệ thống nhà nước?", options: ["Giảm bảo mật", "Tăng thủ tục hành chính", "Lưu trữ thông tin doanh nghiệp", "Chia sẻ, liên thông dữ liệu giữa các bộ, ngành"], ans: 3, exp: "CSDL quốc gia giúp liên thông dữ liệu giữa các cơ quan nhà nước." },
+            { id: 225, topicId: 9, q: "Những công cụ nào thường được sử dụng để quản lý dự án và làm việc từ xa?", options: ["Trello, Asana, Zoom", "Giấy và bút", "Chỉ Word, Excel", "Điện thoại cố định"], ans: 0, exp: "Trello, Asana quản lý tiến độ công việc; Zoom hỗ trợ họp trực tuyến." },
+            { id: 226, topicId: 9, q: "Doanh nghiệp nên bắt đầu chuyển đổi số từ đâu?", options: ["Tăng hoạt động thủ công", "Bắt đầu từ đổi mới tư duy, ứng dụng công nghệ phù hợp như AI và phân tích dữ liệu", "Chỉ mua phần cứng", "Giữ nguyên quy trình cũ"], ans: 1, exp: "Chuyển đổi số trước hết là chuyển đổi nhận thức và tư duy." },
+            { id: 228, topicId: 9, q: "Dữ liệu lớn (Big Data) trong quản lý kinh tế giúp gì?", options: ["Tăng khả năng lưu trữ", "Giảm chi phí thiết bị", "Phân tích và dự đoán xu hướng", "Tất cả các ý trên"], ans: 2, exp: "Giá trị cốt lõi của Big Data là phân tích và dự báo xu hướng thị trường." },
+            { id: 229, topicId: 9, q: "Một trong những chiến lược quan trọng của chuyển đổi số doanh nghiệp là:", options: ["Tăng dùng tài liệu giấy", "Xây dựng hệ sinh thái số", "Giảm hiện diện số", "Hạn chế kết nối"], ans: 1, exp: "Xây dựng hệ sinh thái số kết nối khách hàng, đối tác và nội bộ." },
+            { id: 234, topicId: 9, q: "Chuyển đổi số trong nhân sự tập trung vào điều gì?", options: ["Loại bỏ tuyển dụng", "Tăng chi phí đào tạo", "Ứng dụng HRM để tối ưu hóa quy trình nhân sự", "Quản lý thủ công"], ans: 2, exp: "HRM (Human Resource Management) số hóa chấm công, tuyển dụng, lương thưởng." },
+            { id: 235, topicId: 9, q: "Mô hình CRM trong doanh nghiệp hỗ trợ gì?", options: ["Tối ưu sản xuất", "Giảm trải nghiệm khách hàng", "Cải thiện tài chính", "Tăng cường quản lý khách hàng và dữ liệu liên quan"], ans: 3, exp: "CRM = Customer Relationship Management (quản trị quan hệ khách hàng)." },
+            { id: 238, topicId: 9, q: "Lợi ích lớn nhất của chuyển đổi số trong doanh nghiệp là gì?", options: ["Giảm trải nghiệm khách hàng", "Tối ưu hóa quy trình và nâng cao hiệu suất", "Tăng chi phí sản xuất", "Tăng thủ tục hành chính"], ans: 1, exp: "Tối ưu quy trình và hiệu suất giúp doanh nghiệp tăng sức cạnh tranh." }
+        ];
+
+        // =========================================================================
+        // 2. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ (LOCALSTORAGE)
+        // =========================================================================
+        const STORAGE_KEY = 'cntt_cds_vnua_progress_v1';
+
+        const app = {
+            state: {
+                view: 'dashboard', // 'dashboard' | 'quiz' | 'result' | 'search'
+                mode: 'topic',     // 'topic' | 'exam' | 'wrong' | 'bookmark'
+                currentTopicId: null,
+                quizList: [],
+                currentIndex: 0,
+                userAnswers: {},   // { questionId: optionIndex }
+                timerInterval: null,
+                timeLeft: 0,
+                // Dữ liệu lưu trữ lâu dài
+                progress: {
+                    correctIds: [],
+                    wrongIds: [],
+                    bookmarkIds: [],
+                    darkMode: false
+                }
+            },
+
+            init() {
+                // Tải tiến độ từ localStorage
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        this.state.progress = { ...this.state.progress, ...JSON.parse(saved) };
+                    }
+                } catch (e) { console.warn('Không thể tải localStorage:', e); }
+
+                this.applyTheme();
+                this.render();
+            },
+
+            saveProgress() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state.progress));
+                } catch (e) { console.warn('Không thể lưu localStorage:', e); }
+            },
+
+            applyTheme() {
+                const html = document.documentElement;
+                const btn = document.getElementById('themeToggleBtn');
+                if (this.state.progress.darkMode) {
+                    html.classList.add('dark');
+                    btn.innerHTML = `<svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>`;
+                } else {
+                    html.classList.remove('dark');
+                    btn.innerHTML = `<svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>`;
+                }
+            },
+
+            toggleDarkMode() {
+                this.state.progress.darkMode = !this.state.progress.darkMode;
+                this.saveProgress();
+                this.applyTheme();
+            },
+
+            showToast(msg) {
+                const toast = document.getElementById('toast');
+                toast.textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(this._toastTimer);
+                this._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+            },
+
+            openShareModal() {
+                const modal = document.getElementById('shareModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            },
+
+            closeShareModal() {
+                const modal = document.getElementById('shareModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            },
+
+            copyShareLink() {
+                const text = window.location.href;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        this.showToast('Đã sao chép đường dẫn!');
+                    }).catch(() => {
+                        this._fallbackCopy(text);
+                    });
+                } else {
+                    this._fallbackCopy(text);
+                }
+            },
+
+            _fallbackCopy(text) {
+                const el = document.createElement('textarea');
+                el.value = text;
+                el.style.position = 'fixed';
+                el.style.opacity = '0';
+                document.body.appendChild(el);
+                el.focus();
+                el.select();
+                try {
+                    document.execCommand('copy');
+                    this.showToast('Đã sao chép đường dẫn!');
+                } catch (err) {
+                    this.showToast('Không thể sao chép tự động.');
+                }
+                document.body.removeChild(el);
+            },
+
+            stopTimer() {
+                if (this.state.timerInterval) {
+                    clearInterval(this.state.timerInterval);
+                    this.state.timerInterval = null;
+                }
+            },
+
+            navigate(view) {
+                this.stopTimer();
+                this.state.view = view;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                this.render();
+            },
+
+            // =========================================================================
+            // 3. CÁC CHẾ ĐỘ LUYỆN TẬP & THI THỬ
+            // =========================================================================
+            startTopic(topicId) {
+                this.stopTimer();
+                this.state.mode = 'topic';
+                this.state.currentTopicId = topicId;
+                this.state.quizList = QUESTIONS.filter(q => q.topicId === topicId);
+                this.state.currentIndex = 0;
+                this.state.userAnswers = {};
+                this.state.view = 'quiz';
+                this.render();
+            },
+
+            startExam(count) {
+                this.stopTimer();
+                const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5);
+                this.state.quizList = shuffled.slice(0, Math.min(count, QUESTIONS.length));
+                this.state.mode = 'exam';
+                this.state.currentIndex = 0;
+                this.state.userAnswers = {};
+                this.state.timeLeft = this.state.quizList.length * 45; // 45 giây/câu
+                this.state.view = 'quiz';
+
+                this.state.timerInterval = setInterval(() => {
+                    this.state.timeLeft--;
+                    const timerEl = document.getElementById('examTimer');
+                    if (timerEl) timerEl.textContent = this.formatTime(this.state.timeLeft);
+                    if (this.state.timeLeft <= 0) {
+                        this.stopTimer();
+                        this.finishQuiz();
+                    }
+                }, 1000);
+                this.render();
+            },
+
+            startReviewWrong() {
+                const wrongIds = this.state.progress.wrongIds;
+                if (wrongIds.length === 0) {
+                    this.showToast('Tuyệt vời! Bạn chưa có câu làm sai nào.');
+                    return;
+                }
+                this.stopTimer();
+                this.state.mode = 'wrong';
+                this.state.quizList = QUESTIONS.filter(q => wrongIds.includes(q.id));
+                this.state.currentIndex = 0;
+                this.state.userAnswers = {};
+                this.state.view = 'quiz';
+                this.render();
+            },
+
+            startReviewBookmarks() {
+                const bmIds = this.state.progress.bookmarkIds;
+                if (bmIds.length === 0) {
+                    this.showToast('Chưa có câu hỏi nào được đánh dấu.');
+                    return;
+                }
+                this.stopTimer();
+                this.state.mode = 'bookmark';
+                this.state.quizList = QUESTIONS.filter(q => bmIds.includes(q.id));
+                this.state.currentIndex = 0;
+                this.state.userAnswers = {};
+                this.state.view = 'quiz';
+                this.render();
+            },
+
+            formatTime(sec) {
+                const m = Math.floor(sec / 60).toString().padStart(2, '0');
+                const s = (sec % 60).toString().padStart(2, '0');
+                return `${m}:${s}`;
+            },
+
+            selectAnswer(qId, optIndex) {
+                // Nếu ở chế độ luyện tập và đã trả lời câu này rồi thì không cho đổi đáp án
+                if (this.state.mode !== 'exam' && this.state.userAnswers[qId] !== undefined) return;
+
+                this.state.userAnswers[qId] = optIndex;
+                const q = QUESTIONS.find(item => item.id === qId);
+
+                if (q && this.state.mode !== 'exam') {
+                    this.recordResult(qId, optIndex === q.ans);
+                }
+                this.render();
+            },
+
+            recordResult(qId, isCorrect) {
+                const p = this.state.progress;
+                if (isCorrect) {
+                    if (!p.correctIds.includes(qId)) p.correctIds.push(qId);
+                    p.wrongIds = p.wrongIds.filter(id => id !== qId);
+                } else {
+                    if (!p.wrongIds.includes(qId)) p.wrongIds.push(qId);
+                    p.correctIds = p.correctIds.filter(id => id !== qId);
+                }
+                this.saveProgress();
+            },
+
+            toggleBookmark(qId) {
+                const p = this.state.progress;
+                if (p.bookmarkIds.includes(qId)) {
+                    p.bookmarkIds = p.bookmarkIds.filter(id => id !== qId);
+                    this.showToast('Đã bỏ đánh dấu câu hỏi.');
+                } else {
+                    p.bookmarkIds.push(qId);
+                    this.showToast('Đã lưu vào mục Câu khó (Bookmark)!');
+                }
+                this.saveProgress();
+                this.render();
+            },
+
+            nextQuestion() {
+                if (this.state.currentIndex < this.state.quizList.length - 1) {
+                    this.state.currentIndex++;
+                    this.render();
+                } else {
+                    this.finishQuiz();
+                }
+            },
+
+            prevQuestion() {
+                if (this.state.currentIndex > 0) {
+                    this.state.currentIndex--;
+                    this.render();
+                }
+            },
+
+            finishQuiz() {
+                this.stopTimer();
+                if (this.state.mode === 'exam') {
+                    this.state.quizList.forEach(q => {
+                        const ans = this.state.userAnswers[q.id];
+                        if (ans !== undefined) {
+                            this.recordResult(q.id, ans === q.ans);
+                        }
+                    });
+                }
+                this.state.view = 'result';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                this.render();
+            },
+
+            resetProgress() {
+                // Tạo hộp xác nhận đơn giản không dùng confirm()
+                if (this._confirmReset) {
+                    this.state.progress = { correctIds: [], wrongIds: [], bookmarkIds: [], darkMode: this.state.progress.darkMode };
+                    this.saveProgress();
+                    this._confirmReset = false;
+                    this.showToast('Đã đặt lại toàn bộ tiến độ ôn tập.');
+                    this.render();
+                } else {
+                    this._confirmReset = true;
+                    this.showToast('Nhấn thêm 1 lần nữa để xác nhận xóa tiến độ.');
+                    setTimeout(() => { this._confirmReset = false; }, 3500);
+                }
+            },
+
+            // =========================================================================
+            // 4. HÀM RENDER GIAO DIỆN
+            // =========================================================================
+            render() {
+                const main = document.getElementById('mainContent');
+                if (this.state.view === 'dashboard') main.innerHTML = this.viewDashboard();
+                else if (this.state.view === 'quiz') main.innerHTML = this.viewQuiz();
+                else if (this.state.view === 'result') main.innerHTML = this.viewResult();
+                else if (this.state.view === 'search') main.innerHTML = this.viewSearch();
+            },
+
+            viewDashboard() {
+                const p = this.state.progress;
+                const totalQ = QUESTIONS.length;
+                const doneCount = new Set([...p.correctIds, ...p.wrongIds]).size;
+                const accuracy = doneCount > 0 ? Math.round((p.correctIds.length / doneCount) * 100) : 0;
+
+                return `
+                <div class="space-y-6 fade-in">
+                    <!-- Thẻ chào mừng & Thống kê tổng quan -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Đã làm</p>
+                            <p class="text-2xl font-bold text-slate-900 dark:text-white mt-1">${doneCount}<span class="text-sm font-normal text-slate-400">/${totalQ}</span></p>
+                        </div>
+                        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Tỷ lệ đúng</p>
+                            <p class="text-2xl font-bold text-brand-600 dark:text-brand-500 mt-1">${accuracy}%</p>
+                        </div>
+                        <div onclick="app.startReviewWrong()" class="cursor-pointer bg-white dark:bg-slate-800 p-4 rounded-2xl border border-rose-200/80 dark:border-rose-900/50 hover:border-rose-400 transition shadow-sm">
+                            <p class="text-xs font-medium text-rose-600 dark:text-rose-400">Cần ôn lại (Sai)</p>
+                            <p class="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-1">${p.wrongIds.length}</p>
+                        </div>
+                        <div onclick="app.startReviewBookmarks()" class="cursor-pointer bg-white dark:bg-slate-800 p-4 rounded-2xl border border-amber-200/80 dark:border-amber-900/50 hover:border-amber-400 transition shadow-sm">
+                            <p class="text-xs font-medium text-amber-600 dark:text-amber-400">Câu đã đánh dấu</p>
+                            <p class="text-2xl font-bold text-amber-500 mt-1">${p.bookmarkIds.length}</p>
+                        </div>
+                    </div>
+
+                    <!-- Chế độ Thi thử ngẫu nhiên -->
+                    <div class="bg-gradient-to-br from-brand-600 to-teal-700 rounded-2xl p-5 sm:p-6 text-white shadow-md">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-bold">Thi thử ngẫu nhiên</h2>
+                                <p class="text-brand-50 text-xs sm:text-sm mt-1">Trộn đều 9 chủ đề, có đồng hồ đếm ngược & chấm điểm ngay.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="app.startExam(20)" class="px-4 py-2.5 bg-white text-brand-700 font-semibold rounded-xl text-sm hover:bg-brand-50 transition shadow-sm">20 câu</button>
+                                <button onclick="app.startExam(40)" class="px-4 py-2.5 bg-white/20 hover:bg-white/30 text-white font-semibold rounded-xl text-sm transition backdrop-blur-sm">40 câu</button>
+                                <button onclick="app.startExam(60)" class="px-4 py-2.5 bg-white/20 hover:bg-white/30 text-white font-semibold rounded-xl text-sm transition backdrop-blur-sm">60 câu</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách 9 Chủ đề -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Luyện tập theo 9 Chủ đề</h2>
+                            <button onclick="app.resetProgress()" class="text-xs text-slate-400 hover:text-rose-500 transition">Đặt lại tiến độ</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                            ${TOPICS.map(topic => {
+                                const topicQs = QUESTIONS.filter(q => q.topicId === topic.id);
+                                const correctInTopic = topicQs.filter(q => p.correctIds.includes(q.id)).length;
+                                const percent = topicQs.length > 0 ? Math.round((correctInTopic / topicQs.length) * 100) : 0;
+                                return `
+                                <div onclick="app.startTopic(${topic.id})" class="group cursor-pointer bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 transition shadow-sm flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-2">
+                                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400">Chủ đề ${topic.id}</span>
+                                            <span class="text-[11px] text-slate-400">${topic.range}</span>
+                                        </div>
+                                        <h3 class="font-semibold text-sm text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition line-clamp-2">${topic.name}</h3>
+                                    </div>
+                                    <div class="mt-4">
+                                        <div class="flex justify-between text-xs mb-1.5">
+                                            <span class="text-slate-500 dark:text-slate-400">Hoàn thành ${correctInTopic}/${topicQs.length} câu</span>
+                                            <span class="font-semibold text-brand-600 dark:text-brand-400">${percent}%</span>
+                                        </div>
+                                        <div class="w-full h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                                            <div class="h-full bg-brand-500 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                                        </div>
+                                    </div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>`;
+            },
+
+            viewQuiz() {
+                const q = this.state.quizList[this.state.currentIndex];
+                if (!q) return '';
+                const total = this.state.quizList.length;
+                const userAns = this.state.userAnswers[q.id];
+                const isAnswered = userAns !== undefined;
+                const isBookmarked = this.state.progress.bookmarkIds.includes(q.id);
+                const isExam = this.state.mode === 'exam';
+                const topic = TOPICS.find(t => t.id === q.topicId);
+
+                return `
+                <div class="max-w-3xl mx-auto space-y-4 fade-in">
+                    <!-- Thanh trạng thái Quiz -->
+                    <div class="flex items-center justify-between gap-2 bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <button onclick="app.navigate('dashboard')" class="flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            Thoát
+                        </button>
+                        <div class="text-sm font-bold text-slate-800 dark:text-white">
+                            Câu ${this.state.currentIndex + 1} / ${total}
+                        </div>
+                        ${isExam ? `
+                        <div class="flex items-center gap-1.5 text-sm font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/30 px-2.5 py-1 rounded-lg">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="examTimer">${this.formatTime(this.state.timeLeft)}</span>
+                        </div>` : `
+                        <button onclick="app.toggleBookmark(${q.id})" class="p-1.5 rounded-lg transition ${isBookmarked ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700'}" title="Đánh dấu câu khó">
+                            <svg class="w-5 h-5" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        </button>`}
+                    </div>
+
+                    <!-- Thanh tiến độ câu hỏi -->
+                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-brand-500 transition-all duration-300" style="width: ${((this.state.currentIndex + 1) / total) * 100}%"></div>
+                    </div>
+
+                    <!-- Thẻ câu hỏi -->
+                    <div class="bg-white dark:bg-slate-800 p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Chủ đề ${topic.id}</span>
+                            <span class="text-[11px] text-slate-400">Câu gốc #${q.id}</span>
+                        </div>
+                        <h2 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed mb-6">${q.q}</h2>
+
+                        <div class="space-y-3">
+                            ${q.options.map((opt, idx) => {
+                                const letters = ['A', 'B', 'C', 'D'];
+                                let btnClass = "border-slate-200 dark:border-slate-700 hover:border-brand-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 text-slate-700 dark:text-slate-200";
+                                if (!isExam && isAnswered) {
+                                    if (idx === q.ans) {
+                                        btnClass = "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 font-medium";
+                                    } else if (idx === userAns && idx !== q.ans) {
+                                        btnClass = "border-rose-500 bg-rose-50 dark:bg-rose-900/30 text-rose-800 dark:text-rose-200";
+                                    } else {
+                                        btnClass = "border-slate-200 dark:border-slate-700 opacity-60";
+                                    }
+                                } else if (isExam && userAns === idx) {
+                                    btnClass = "border-brand-500 bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 font-medium";
+                                }
+                                return `
+                                <button onclick="app.selectAnswer(${q.id}, ${idx})" class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 ${btnClass}">
+                                    <span class="w-6 h-6 shrink-0 rounded-md bg-white dark:bg-slate-900 border border-current/20 flex items-center justify-center text-xs font-bold">${letters[idx]}</span>
+                                    <span class="text-sm sm:text-base leading-snug">${opt}</span>
+                                </button>`;
+                            }).join('')}
+                        </div>
+
+                        <!-- Hiện giải thích ngay trong chế độ luyện tập -->
+                        ${!isExam && isAnswered ? `
+                        <div class="mt-5 p-4 rounded-xl ${userAns === q.ans ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800'}">
+                            <p class="font-bold text-sm ${userAns === q.ans ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">
+                                ${userAns === q.ans ? 'Chính xác! 🎉' : `Chưa đúng! Đáp án đúng là ${['A','B','C','D'][q.ans]}.`}
+                            </p>
+                            <p class="text-sm text-slate-700 dark:text-slate-300 mt-1">${q.exp}</p>
+                        </div>` : ''}
+                    </div>
+
+                    <!-- Nút điều hướng -->
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <button onclick="app.prevQuestion()" ${this.state.currentIndex === 0 ? 'disabled' : ''} class="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+                            Câu trước
+                        </button>
+                        ${isExam ? `
+                        <button onclick="app.finishQuiz()" class="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold transition">
+                            Nộp bài
+                        </button>` : ''}
+                        <button onclick="app.nextQuestion()" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition shadow-sm">
+                            ${this.state.currentIndex === total - 1 ? 'Xem kết quả' : 'Câu tiếp theo'}
+                        </button>
+                    </div>
+                </div>`;
+            },
+
+            viewResult() {
+                let correct = 0;
+                this.state.quizList.forEach(q => {
+                    if (this.state.userAnswers[q.id] === q.ans) correct++;
+                });
+                const total = this.state.quizList.length;
+                const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+                return `
+                <div class="max-w-2xl mx-auto text-center space-y-6 fade-in">
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-3xl font-bold ${percent >= 70 ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400' : 'bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400'}">
+                            ${percent}%
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-4">Hoàn thành bài ôn tập!</h2>
+                        <p class="text-slate-500 dark:text-slate-400 mt-2">Bạn trả lời đúng <strong class="text-slate-900 dark:text-white">${correct}/${total}</strong> câu hỏi.</p>
+                        
+                        <div class="flex flex-wrap justify-center gap-3 mt-6">
+                            <button onclick="app.navigate('dashboard')" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+                                Về trang chủ
+                            </button>
+                            <button onclick="app.startReviewWrong()" class="px-5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 hover:bg-rose-100 font-semibold text-sm transition">
+                                Ôn lại câu làm sai
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            },
+
+            viewSearch() {
+                return `
+                <div class="max-w-3xl mx-auto space-y-4 fade-in">
+                    <div class="flex items-center gap-2">
+                        <button onclick="app.navigate('dashboard')" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                        <input id="searchInput" oninput="app.handleSearch(this.value)" type="text" placeholder="Nhập từ khóa cần tra cứu (ví dụ: OSI, RAM, Blockchain...)" class="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 text-base">
+                    </div>
+                    <div id="searchResults" class="space-y-3">
+                        ${this.renderSearchItems(QUESTIONS)}
+                    </div>
+                </div>`;
+            },
+
+            handleSearch(keyword) {
+                const k = keyword.trim().toLowerCase();
+                const filtered = k ? QUESTIONS.filter(q =>
+                    q.q.toLowerCase().includes(k) ||
+                    q.options[q.ans].toLowerCase().includes(k) ||
+                    q.exp.toLowerCase().includes(k)
+                ) : QUESTIONS;
+                document.getElementById('searchResults').innerHTML = this.renderSearchItems(filtered);
+            },
+
+            renderSearchItems(list) {
+                if (list.length === 0) {
+                    return `<p class="text-center text-slate-500 py-8 text-sm">Không tìm thấy câu hỏi nào phù hợp.</p>`;
+                }
+                return list.map(q => `
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
+                            <span>Chủ đề ${q.topicId} • Câu #${q.id}</span>
+                        </div>
+                        <p class="font-semibold text-sm text-slate-900 dark:text-white">${q.q}</p>
+                        <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium mt-2">✓ Đáp án: ${q.options[q.ans]}</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${q.exp}</p>
+                    </div>
+                `).join('');
+            }
+        };
+
+        // Khởi chạy ứng dụng khi trang tải xong
+        window.onload = function() {
+            app.init();
+        };
+    </script>
+</body>
+</html>
