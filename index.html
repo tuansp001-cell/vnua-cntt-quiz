@@ -54,6 +54,8 @@
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 flex flex-col">
@@ -85,6 +87,14 @@
                 </button>
             </div>
         </div>
+        <!-- Thanh chuyển nhanh 3 môn -->
+        <nav class="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-900/80">
+            <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-semibold">
+                <a href="index.html" class="shrink-0 px-3 py-1.5 rounded-full bg-brand-600 text-white shadow-sm">CNTT & CĐS (132)</a>
+                <a href="phap-luat.html" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition">Pháp Luật ĐC (368)</a>
+                <a href="khoi-nghiep.html" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-500 transition">Khởi Nghiệp & VHKD (192)</a>
+            </div>
+        </nav>
     </header>
 
     <!-- Nội dung chính -->
