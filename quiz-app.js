@@ -16,7 +16,7 @@
 
     const app = {
         state: {
-            view: 'dashboard', // 'dashboard' | 'quiz' | 'result' | 'search'
+            view: 'dashboard', // 'dashboard' | 'quiz' | 'result' | 'search' | 'cheatsheet'
             mode: 'topic',     // 'topic' | 'exam' | 'wrong' | 'bookmark'
             tagFilter: 'all',  // 'all' | 'tc'
             currentTopicId: null,
@@ -26,6 +26,7 @@
             timerInterval: null,
             timeLeft: 0,
             showNavGrid: false,
+            showChapterTips: false,
             progress: {
                 correctIds: [],
                 wrongIds: [],
@@ -143,6 +144,7 @@
         navigate(view) {
             this.stopTimer();
             this.state.showNavGrid = false;
+            this.state.showChapterTips = false;
             this.state.view = view;
             window.scrollTo({ top: 0, behavior: 'smooth' });
             this.render();
@@ -162,6 +164,7 @@
             this.state.currentIndex = 0;
             this.state.userAnswers = {};
             this.state.showNavGrid = false;
+            this.state.showChapterTips = false;
             this.state.view = 'quiz';
             window.scrollTo({ top: 0, behavior: 'smooth' });
             this.render();
@@ -176,6 +179,7 @@
             this.state.currentIndex = 0;
             this.state.userAnswers = {};
             this.state.showNavGrid = false;
+            this.state.showChapterTips = false;
             this.state.timeLeft = this.state.quizList.length * 45;
             this.state.view = 'quiz';
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -204,6 +208,7 @@
             this.state.currentIndex = 0;
             this.state.userAnswers = {};
             this.state.showNavGrid = false;
+            this.state.showChapterTips = false;
             this.state.view = 'quiz';
             window.scrollTo({ top: 0, behavior: 'smooth' });
             this.render();
@@ -221,6 +226,7 @@
             this.state.currentIndex = 0;
             this.state.userAnswers = {};
             this.state.showNavGrid = false;
+            this.state.showChapterTips = false;
             this.state.view = 'quiz';
             window.scrollTo({ top: 0, behavior: 'smooth' });
             this.render();
@@ -272,10 +278,16 @@
             this.render();
         },
 
+        toggleChapterTips() {
+            this.state.showChapterTips = !this.state.showChapterTips;
+            this.render();
+        },
+
         jumpTo(index) {
             if (index >= 0 && index < this.state.quizList.length) {
                 this.state.currentIndex = index;
                 this.state.showNavGrid = false;
+                this.state.showChapterTips = false;
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 this.render();
             }
@@ -284,6 +296,7 @@
         nextQuestion() {
             if (this.state.currentIndex < this.state.quizList.length - 1) {
                 this.state.currentIndex++;
+                this.state.showChapterTips = false;
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 this.render();
             } else {
@@ -294,6 +307,7 @@
         prevQuestion() {
             if (this.state.currentIndex > 0) {
                 this.state.currentIndex--;
+                this.state.showChapterTips = false;
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 this.render();
             }
@@ -339,6 +353,7 @@
             else if (this.state.view === 'quiz') main.innerHTML = this.viewQuiz();
             else if (this.state.view === 'result') main.innerHTML = this.viewResult();
             else if (this.state.view === 'search') main.innerHTML = this.viewSearch();
+            else if (this.state.view === 'cheatsheet') main.innerHTML = this.viewCheatsheet();
         },
 
         viewDashboard() {
@@ -347,7 +362,6 @@
             const poolIds = new Set(pool.map(q => q.id));
             const totalQ = pool.length;
             const doneCorrect = p.correctIds.filter(id => poolIds.has(id)).length;
-            const doneWrong = p.wrongIds.filter(id => poolIds.has(id)).length;
             const doneCount = new Set([
                 ...p.correctIds.filter(id => poolIds.has(id)),
                 ...p.wrongIds.filter(id => poolIds.has(id))
@@ -382,7 +396,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <h2 class="text-lg sm:text-xl font-bold">Thi thử ngẫu nhiên</h2>
-                            <p class="text-white/85 text-xs sm:text-sm mt-1">Trộn đều ${TOPICS.length} chương${CFG.hasTags && this.state.tagFilter === 'tc' ? ' (chỉ câu Tiêu chuẩn)' : ''}, có đồng hồ đếm ngược & chấm điểm ngay.</p>
+                            <p class="text-white/85 text-xs sm:text-sm mt-1">Trộn đều ${TOPICS.length} chương${CFG.hasTags && this.state.tagFilter === 'tc' ? ' (chỉ câu Tiêu chuẩn)' : ''}, có đồng hồ đếm ngược & mẹo nhớ ngay khi xem kết quả.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <button onclick="app.startExam(20)" class="px-4 py-2.5 bg-white text-brand-700 font-semibold rounded-xl text-sm hover:bg-brand-50 transition shadow-sm">20 câu</button>
@@ -390,6 +404,18 @@
                             <button onclick="app.startExam(60)" class="px-4 py-2.5 bg-white/20 hover:bg-white/30 text-white font-semibold rounded-xl text-sm transition backdrop-blur-sm">60 câu</button>
                         </div>
                     </div>
+                </div>
+
+                <!-- Thẻ mở nhanh Sổ tay Mẹo nhớ trước giờ thi -->
+                <div onclick="app.navigate('cheatsheet')" class="cursor-pointer bg-amber-50/90 dark:bg-amber-950/30 hover:bg-amber-100/80 dark:hover:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 rounded-2xl p-4 flex items-center justify-between gap-3 transition shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm">💡</div>
+                        <div>
+                            <h3 class="font-bold text-sm text-amber-950 dark:text-amber-200">Sổ tay Mẹo nhớ nhanh (${TOPICS.length} chương)</h3>
+                            <p class="text-xs text-amber-800/85 dark:text-amber-300/80 mt-0.5">Tóm gọn mốc số, từ khóa chốt & bẫy hay nhầm — lướt nhanh 2 phút là nhớ!</p>
+                        </div>
+                    </div>
+                    <svg class="w-5 h-5 shrink-0 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                 </div>
 
                 ${CFG.hasTags ? `
@@ -442,16 +468,54 @@
             </div>`;
         },
 
+        viewCheatsheet() {
+            return `
+            <div class="max-w-3xl mx-auto space-y-4 fade-in">
+                <div class="flex items-center justify-between gap-2 bg-white dark:bg-slate-800 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <button onclick="app.navigate('dashboard')" class="flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        Quay lại
+                    </button>
+                    <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">💡 Sổ tay Mẹo nhớ nhanh</h2>
+                    <span class="text-xs text-slate-400">${TOPICS.length} chương</span>
+                </div>
+
+                <div class="space-y-3">
+                    ${TOPICS.map(topic => `
+                    <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300">Chương ${topic.id}</span>
+                                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-1.5">${escHtml(topic.name)}</h3>
+                            </div>
+                            <button onclick="app.startTopic(${topic.id})" class="shrink-0 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                                Luyện ngay
+                            </button>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                            ${(topic.tips || []).map(tip => `
+                            <li class="flex items-start gap-2 bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-800/40 rounded-xl px-3 py-2">
+                                <span class="text-amber-500 font-bold shrink-0">•</span>
+                                <span class="leading-relaxed">${escHtml(tip)}</span>
+                            </li>`).join('')}
+                        </ul>
+                    </div>`).join('')}
+                </div>
+            </div>`;
+        },
+
         viewQuiz() {
             const q = this.state.quizList[this.state.currentIndex];
             if (!q) return '';
             const total = this.state.quizList.length;
             const userAns = this.state.userAnswers[q.id];
             const isAnswered = userAns !== undefined;
+            const isCorrect = isAnswered && userAns === q.ans;
             const isBookmarked = this.state.progress.bookmarkIds.includes(q.id);
             const isExam = this.state.mode === 'exam';
             const topic = TOPICS.find(t => t.id === q.topicId);
             const letters = ['A', 'B', 'C', 'D'];
+            const chapterTips = (topic && topic.tips) ? topic.tips : [];
 
             return `
             <div class="max-w-3xl mx-auto space-y-4 fade-in">
@@ -476,7 +540,6 @@
                 </div>
 
                 ${this.state.showNavGrid ? `
-                <!-- Bảng nhảy nhanh câu hỏi -->
                 <div class="bg-white dark:bg-slate-800 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm fade-in">
                     <div class="grid grid-cols-7 sm:grid-cols-10 gap-1.5 max-h-52 overflow-y-auto">
                         ${this.state.quizList.map((item, i) => {
@@ -532,12 +595,42 @@
                         }).join('')}
                     </div>
 
+                    <!-- Khung Giải thích & Mẹo nhớ nhanh -->
                     ${!isExam && isAnswered ? `
-                    <div class="mt-5 p-4 rounded-xl ${userAns === q.ans ? 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800'}">
-                        <p class="font-bold text-sm ${userAns === q.ans ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">
-                            ${userAns === q.ans ? 'Chính xác!' : `Chưa đúng! Đáp án đúng là ${letters[q.ans]}.`}
-                        </p>
-                        ${q.exp ? `<p class="text-sm text-slate-700 dark:text-slate-300 mt-1"><strong>Gợi ý:</strong> ${escHtml(q.exp)}</p>` : ''}
+                    <div class="mt-5 space-y-3 fade-in">
+                        ${isCorrect ? `
+                        <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800">
+                            <p class="font-bold text-sm text-emerald-700 dark:text-emerald-400">✓ Chính xác!</p>
+                            ${q.exp ? `<p class="text-sm text-slate-700 dark:text-slate-300 mt-1.5 leading-relaxed"><span class="font-semibold text-emerald-700 dark:text-emerald-400">💡 Ghi nhớ:</span> ${escHtml(q.exp)}</p>` : ''}
+                        </div>` : `
+                        <div class="rounded-2xl overflow-hidden border border-rose-200 dark:border-rose-800/80 shadow-sm">
+                            <div class="px-4 py-3 bg-rose-50 dark:bg-rose-950/40 flex items-center justify-between gap-2">
+                                <p class="font-bold text-sm text-rose-700 dark:text-rose-400">✗ Chưa đúng! Đáp án đúng là ${letters[q.ans]}.</p>
+                                <button onclick="app.toggleBookmark(${q.id})" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold transition ${isBookmarked ? 'bg-amber-500 text-white' : 'bg-white dark:bg-slate-800 text-amber-600 dark:text-amber-400 border border-amber-300 dark:border-amber-700'}">
+                                    ${isBookmarked ? '★ Đã đánh dấu' : '☆ Lưu câu khó'}
+                                </button>
+                            </div>
+                            <div class="p-4 bg-amber-50/90 dark:bg-amber-950/30 border-t border-amber-200/80 dark:border-amber-800/50 space-y-2.5">
+                                <div class="flex items-start gap-2.5">
+                                    <span class="text-base leading-none mt-0.5">💡</span>
+                                    <div class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                                        <span class="font-bold text-amber-800 dark:text-amber-300">Mẹo nhớ nhanh: </span>
+                                        ${escHtml(q.exp || ('Ghi nhớ đáp án đúng là ' + letters[q.ans] + ': ' + q.options[q.ans]))}
+                                    </div>
+                                </div>
+                                ${chapterTips.length > 0 ? `
+                                <div class="pt-1">
+                                    <button onclick="app.toggleChapterTips()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300 hover:underline">
+                                        <span>📘 ${this.state.showChapterTips ? 'Ẩn' : 'Xem'} bảng tóm tắt Mẹo nhớ Chương ${topic.id}</span>
+                                        <svg class="w-3.5 h-3.5 transition-transform ${this.state.showChapterTips ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                    </button>
+                                    ${this.state.showChapterTips ? `
+                                    <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 bg-white/80 dark:bg-slate-900/50 rounded-xl p-3 border border-amber-200/70 dark:border-amber-800/40">
+                                        ${chapterTips.map(t => `<li class="flex items-start gap-1.5"><span class="text-amber-500 font-bold">•</span><span class="leading-relaxed">${escHtml(t)}</span></li>`).join('')}
+                                    </ul>` : ''}
+                                </div>` : ''}
+                            </div>
+                        </div>`}
                     </div>` : ''}
                 </div>
 
@@ -589,15 +682,23 @@
 
                 ${wrongList.length > 0 ? `
                 <div class="space-y-3">
-                    <h3 class="font-bold text-sm text-slate-700 dark:text-slate-300 px-1">Xem nhanh ${wrongList.length} câu sai / chưa làm:</h3>
-                    ${wrongList.map(({ q, ua }) => `
-                    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-rose-200/70 dark:border-rose-900/40 shadow-sm text-left">
-                        <div class="text-[11px] text-slate-400 mb-1">Chương ${q.topicId} • Câu #${q.id}</div>
+                    <h3 class="font-bold text-sm text-slate-700 dark:text-slate-300 px-1">Xem nhanh ${wrongList.length} câu sai / chưa làm kèm Mẹo nhớ:</h3>
+                    ${wrongList.map(({ q, ua }) => {
+                        const isBm = this.state.progress.bookmarkIds.includes(q.id);
+                        return `
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-rose-200/70 dark:border-rose-900/40 shadow-sm text-left space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-slate-400">Chương ${q.topicId} • Câu #${q.id}</span>
+                            <button onclick="app.toggleBookmark(${q.id})" class="text-xs font-semibold px-2 py-0.5 rounded-lg ${isBm ? 'bg-amber-500 text-white' : 'bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400'}">
+                                ${isBm ? '★ Đã lưu' : '☆ Lưu câu khó'}
+                            </button>
+                        </div>
                         <p class="font-semibold text-sm text-slate-900 dark:text-white">${escHtml(q.q)}</p>
-                        ${ua !== undefined ? `<p class="text-xs text-rose-600 dark:text-rose-400 mt-1.5">✗ Bạn chọn: ${letters[ua]}. ${escHtml(q.options[ua])}</p>` : `<p class="text-xs text-slate-400 mt-1.5">• Chưa trả lời</p>`}
-                        <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium mt-1">✓ Đáp án: ${letters[q.ans]}. ${escHtml(q.options[q.ans])}</p>
-                        ${q.exp ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Gợi ý: ${escHtml(q.exp)}</p>` : ''}
-                    </div>`).join('')}
+                        ${ua !== undefined ? `<p class="text-xs text-rose-600 dark:text-rose-400">✗ Bạn chọn: ${letters[ua]}. ${escHtml(q.options[ua])}</p>` : `<p class="text-xs text-slate-400">• Chưa trả lời</p>`}
+                        <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium">✓ Đáp án: ${letters[q.ans]}. ${escHtml(q.options[q.ans])}</p>
+                        ${q.exp ? `<div class="p-2.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"><strong class="text-amber-800 dark:text-amber-300">💡 Mẹo nhớ:</strong> ${escHtml(q.exp)}</div>` : ''}
+                    </div>`;
+                    }).join('')}
                 </div>` : ''}
             </div>`;
         },
@@ -644,7 +745,7 @@
                     </div>
                     <p class="font-semibold text-sm text-slate-900 dark:text-white">${escHtml(q.q)}</p>
                     <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium mt-2">✓ Đáp án ${letters[q.ans]}: ${escHtml(q.options[q.ans])}</p>
-                    ${q.exp ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Gợi ý: ${escHtml(q.exp)}</p>` : ''}
+                    ${q.exp ? `<p class="text-xs text-amber-800 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-950/30 rounded-lg px-2.5 py-1.5 mt-2">💡 ${escHtml(q.exp)}</p>` : ''}
                 </div>
             `).join('');
         }
